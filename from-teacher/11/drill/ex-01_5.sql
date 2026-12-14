@@ -1,4 +1,3 @@
--- 第10回の create-tables.sql と insert-records.sql で準備した w10 を使用します。
 SET
   search_path TO w10;
 

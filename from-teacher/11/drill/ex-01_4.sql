@@ -1,3 +1,6 @@
+-- 第10回の create-tables.sql と insert-records.sql で準備した w10 を使用します。
+SET search_path TO w10;
+
 SELECT
   j.job_id,
   j.name AS "job",
@@ -5,18 +8,19 @@ SELECT
   c.name,
   c.level
 FROM
-  x_characters AS c
-  JOIN x_jobs AS j ON c.job_id = j.job_id
+  characters AS c
+  JOIN jobs AS j ON c.job_id = j.job_id
 WHERE
   level = (
     SELECT
       MAX(level)
     FROM
-      x_characters
+      characters
     GROUP BY
       job_id
     HAVING
       job_id = c.job_id
   )
 ORDER BY
-  j.job_id;
+  j.job_id,
+  c.character_id;

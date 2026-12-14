@@ -1,6 +1,6 @@
--- ここでは x_**** のテーブル群を使用します。
--- `from-teacher/10/create-x_db.sql` と 
--- `insert-x_db_01.sql` が実行されている前提です。
+-- 第10回の create-tables.sql と insert-records.sql で準備した w10 を使用します。
+SET search_path TO w10;
+
 SELECT
   COALESCE(c1.character_id, c2.character_id) AS "c_id",
   c1.name AS "Yamato",
@@ -11,9 +11,9 @@ FROM
       c.character_id,
       c.name
     FROM
-      x_characters AS c
-      JOIN x_guild_characters AS gc ON gc.character_id = c.character_id
-      JOIN x_guilds AS g ON gc.guild_id = g.guild_id
+      characters AS c
+      JOIN guild_characters AS gc ON gc.character_id = c.character_id
+      JOIN guilds AS g ON gc.guild_id = g.guild_id
     WHERE
       g.name = 'Yamato'
   ) AS c1
@@ -22,12 +22,11 @@ FROM
       c.character_id,
       c.name
     FROM
-      x_characters AS c
-      JOIN x_guild_characters AS gc ON gc.character_id = c.character_id
-      JOIN x_guilds AS g ON gc.guild_id = g.guild_id
+      characters AS c
+      JOIN guild_characters AS gc ON gc.character_id = c.character_id
+      JOIN guilds AS g ON gc.guild_id = g.guild_id
     WHERE
       g.name = 'D.D.D'
   ) AS c2 ON c1.character_id = c2.character_id
 ORDER BY
-  c1.character_id,
-  c2.character_id;
+  COALESCE(c1.character_id, c2.character_id);

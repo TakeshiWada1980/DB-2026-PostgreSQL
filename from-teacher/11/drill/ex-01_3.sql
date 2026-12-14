@@ -1,3 +1,5 @@
+SET search_path TO w11;
+
 SELECT
   character_id,
   name,
@@ -6,13 +8,13 @@ SELECT
       SELECT
         name
       FROM
-        n_jobs AS n
+        jobs AS n
       WHERE
         n.job_id = c.job_id
     ),
     '---'
   ) AS "job"
 FROM
-  n_characters AS c
+  characters AS c
 ORDER BY
   character_id;

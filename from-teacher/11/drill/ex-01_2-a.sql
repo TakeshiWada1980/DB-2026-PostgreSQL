@@ -1,3 +1,5 @@
+SET search_path TO w11;
+
 SELECT
   job_id,
   name,
@@ -5,11 +7,11 @@ SELECT
     SELECT
       COUNT(*)
     FROM
-      n_characters
+      characters
     WHERE
-      n_characters.job_id = n_jobs.job_id
+      characters.job_id = jobs.job_id
   ) AS "count"
 FROM
-  n_jobs
+  jobs
 ORDER BY
   job_id;

@@ -1,16 +1,22 @@
-DROP TABLE IF EXISTS n_character_items;
+START TRANSACTION;
 
-DROP TABLE IF EXISTS n_characters;
+CREATE SCHEMA IF NOT EXISTS w11;
 
-DROP TABLE IF EXISTS n_items;
+SET search_path TO w11;
 
-DROP TABLE IF EXISTS n_jobs;
+DROP TABLE IF EXISTS w11.character_items;
+
+DROP TABLE IF EXISTS w11.characters;
+
+DROP TABLE IF EXISTS w11.items;
+
+DROP TABLE IF EXISTS w11.jobs;
 
 -- アイテムのマスタテーブル
-CREATE TABLE n_items (item_id INTEGER PRIMARY KEY, name VARCHAR(32) NOT NULL UNIQUE);
+CREATE TABLE items (item_id INTEGER PRIMARY KEY, name VARCHAR(32) NOT NULL UNIQUE);
 
 INSERT INTO
-  n_items (item_id, name)
+  items (item_id, name)
 VALUES
   (1, 'Potion'),
   (2, 'High Potion'),
@@ -19,10 +25,10 @@ VALUES
   (5, 'Mana Potion');
 
 -- ジョブのマスタテーブル
-CREATE TABLE n_jobs (job_id INTEGER PRIMARY KEY, name VARCHAR(16) NOT NULL UNIQUE);
+CREATE TABLE jobs (job_id INTEGER PRIMARY KEY, name VARCHAR(16) NOT NULL UNIQUE);
 
 INSERT INTO
-  n_jobs (job_id, name)
+  jobs (job_id, name)
 VALUES
   (1, 'Fighter'),
   (2, 'Monk'),
@@ -32,14 +38,14 @@ VALUES
   (6, 'Wizard');
 
 -- キャラクタのマスタテーブル
-CREATE TABLE n_characters (
+CREATE TABLE characters (
   character_id INTEGER PRIMARY KEY,
   name VARCHAR(16) NOT NULL,
-  job_id INTEGER REFERENCES n_jobs (job_id) ON DELETE SET NULL
+  job_id INTEGER REFERENCES jobs (job_id) ON DELETE SET NULL
 );
 
 INSERT INTO
-  n_characters (character_id, name, job_id)
+  characters (character_id, name, job_id)
 VALUES
   (1, 'Marvin', 5),
   (2, 'Zach', NULL),
@@ -48,15 +54,15 @@ VALUES
   (5, 'Alice', 5);
 
 -- キャラクタが所持するアイテムと数量を管理する中間テーブル
-CREATE TABLE n_character_items (
-  character_id INTEGER REFERENCES n_characters (character_id) ON DELETE CASCADE,
-  item_id INTEGER REFERENCES n_items (item_id),
+CREATE TABLE character_items (
+  character_id INTEGER REFERENCES characters (character_id) ON DELETE CASCADE,
+  item_id INTEGER REFERENCES items (item_id),
   qty INTEGER NOT NULL CHECK (qty >= 0),
   PRIMARY KEY (character_id, item_id)
 );
 
 INSERT INTO
-  n_character_items (character_id, item_id, qty)
+  character_items (character_id, item_id, qty)
 VALUES
   (1, 1, 3),
   (1, 2, 2),
@@ -64,3 +70,5 @@ VALUES
   (2, 3, 1),
   (4, 1, 2),
   (4, 5, 3);
+
+COMMIT;

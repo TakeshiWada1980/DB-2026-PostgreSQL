@@ -1,5 +1,6 @@
 -- 第10回の create-tables.sql と insert-records.sql で準備した w10 を使用します。
-SET search_path TO w10;
+SET
+  search_path TO w10;
 
 SELECT
   COALESCE(c1.item_id, c2.item_id, c3.item_id) AS "i_id",
@@ -20,7 +21,7 @@ FROM
       JOIN character_items AS ci ON ci.character_id = c.character_id
       JOIN items AS i ON ci.item_id = i.item_id
     WHERE
-      c.name = 'Marvin'
+      c.character_id = 1
   ) AS c1
   FULL OUTER JOIN (
     SELECT
@@ -33,7 +34,7 @@ FROM
       JOIN character_items AS ci ON ci.character_id = c.character_id
       JOIN items AS i ON ci.item_id = i.item_id
     WHERE
-      c.name = 'Jack'
+      c.character_id = 19
   ) AS c2 ON c1.item_id = c2.item_id
   FULL OUTER JOIN (
     SELECT
@@ -46,7 +47,7 @@ FROM
       JOIN character_items AS ci ON ci.character_id = c.character_id
       JOIN items AS i ON ci.item_id = i.item_id
     WHERE
-      c.name = 'Alice'
+      c.character_id = 6
   ) AS c3 ON COALESCE(c1.item_id, c2.item_id) = c3.item_id
 ORDER BY
   COALESCE(c1.item_id, c2.item_id, c3.item_id);

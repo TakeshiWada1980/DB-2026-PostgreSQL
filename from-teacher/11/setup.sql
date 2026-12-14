@@ -2,7 +2,8 @@ START TRANSACTION;
 
 CREATE SCHEMA IF NOT EXISTS w11;
 
-SET search_path TO w11;
+SET
+  search_path TO w11;
 
 DROP TABLE IF EXISTS w11.character_items;
 

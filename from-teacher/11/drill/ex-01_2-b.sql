@@ -1,4 +1,5 @@
-SET search_path TO w11;
+SET
+  search_path TO w11;
 
 -- テーブル名のエイリアスを使用したバージョン
 SELECT
